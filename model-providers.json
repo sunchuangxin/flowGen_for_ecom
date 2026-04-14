@@ -1,0 +1,53 @@
+{
+  "providers": [
+    {
+      "id": "default-reasoning",
+      "label": "Default Reasoning",
+      "kind": "langchain-openai",
+      "capability": ["reasoning", "vision"],
+      "baseUrlEnv": "FLOWGEN_REASONING_BASE_URL",
+      "apiKeyEnv": "FLOWGEN_REASONING_API_KEY",
+      "modelEnv": "FLOWGEN_REASONING_MODEL",
+      "model": "gpt-4.1-mini",
+      "enabled": true,
+      "timeoutMs": 60000
+    },
+    {
+      "id": "default-image",
+      "label": "Default Image",
+      "kind": "mock",
+      "capability": ["image"],
+      "model": "mock-image-v1",
+      "enabled": true
+    },
+    {
+      "id": "default-video",
+      "label": "Default Video",
+      "kind": "mock",
+      "capability": ["video"],
+      "model": "mock-video-v1",
+      "enabled": true
+    }
+  ],
+  "presets": {
+    "planner": {
+      "reasoning": "default-reasoning"
+    },
+    "asset-analysis": {
+      "reasoning": "default-reasoning",
+      "vision": "default-reasoning"
+    },
+    "campaign-image": {
+      "image": "default-image"
+    },
+    "campaign-video": {
+      "video": "default-video"
+    },
+    "default": {
+      "reasoning": "default-reasoning",
+      "vision": "default-reasoning",
+      "image": "default-image",
+      "video": "default-video"
+    }
+  }
+}
